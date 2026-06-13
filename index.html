@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Ammu ❤️</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+overflow:hidden;
+text-align:center;
+}
+
+.container{
+padding:20px;
+}
+
+#title{
+color:white;
+margin-bottom:20px;
+font-size:32px;
+}
+
+#gif{
+width:250px;
+border-radius:15px;
+margin-bottom:20px;
+}
+
+button{
+padding:12px 25px;
+font-size:20px;
+border:none;
+border-radius:30px;
+cursor:pointer;
+margin:8px;
+transition:0.3s;
+}
+
+#yes{
+background:#4CAF50;
+color:white;
+}
+
+#no{
+background:#ff4444;
+color:white;
+}
+
+.heart{
+position:absolute;
+font-size:25px;
+animation:float 4s linear infinite;
+}
+
+@keyframes float{
+from{
+transform:translateY(0);
+opacity:1;
+}
+to{
+transform:translateY(-100vh);
+opacity:0;
+}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1 id="title">Hi Ammu 👋</h1>
+
+<img id="gif" src="propose.gif">
+
+<div id="buttons" style="display:none;">
+<button id="yes">Yes 😍</button>
+<button id="no">No 😒</button>
+</div>
+
+</div>
+
+<script>
+
+let screenStep = 0;
+let noCount = 0;
+let yesSize = 20;
+
+const title = document.getElementById("title");
+const gif = document.getElementById("gif");
+const buttons = document.getElementById("buttons");
+const yesBtn = document.getElementById("yes");
+const noBtn = document.getElementById("no");
+
+/* First Screens */
+
+document.body.addEventListener("click", function(){
+
+if(screenStep === 0){
+
+screenStep = 1;
+
+title.innerHTML = "Ek Baat Puchu? 🤭";
+gif.src = "hug.gif";
+
+}
+
+else if(screenStep === 1){
+
+screenStep = 2;
+
+title.innerHTML = "Do You Love Me? 🫣";
+gif.src = "cry.gif";
+
+buttons.style.display = "block";
+
+}
+
+}, {once:false});
+
+/* No Button */
+
+noBtn.onclick = function(e){
+
+e.stopPropagation();
+
+noCount++;
+
+if(noCount === 1){
+
+title.innerHTML = "Itna Jaldi No Mat Karo 🥺";
+gif.src = "cry2.gif";
+
+yesSize += 10;
+yesBtn.style.fontSize = yesSize + "px";
+
+}
+
+else if(noCount === 2){
+
+title.innerHTML = "Ek Baar Aur Soch Lo 😣";
+gif.src = "catchme.gif";
+
+yesSize += 10;
+yesBtn.style.fontSize = yesSize + "px";
+
+}
+
+else if(noCount === 3){
+
+title.innerHTML = "Beautiful Maan Jao Na 😭<br>Kitna Tadpaogi";
+
+gif.src = "cry3.gif";
+
+yesSize += 10;
+yesBtn.style.fontSize = yesSize + "px";
+
+noBtn.style.position = "absolute";
+moveButton();
+
+}
+
+else{
+
+moveButton();
+
+}
+
+};
+
+function moveButton(){
+
+noBtn.style.left = Math.random()*80 + "%";
+noBtn.style.top = Math.random()*80 + "%";
+
+}
+
+/* Yes Button */
+
+yesBtn.onclick = function(e){
+
+e.stopPropagation();
+
+document.body.innerHTML = `
+
+<div style="
+text-align:center;
+color:white;
+padding-top:40px;
+width:100%;
+">
+
+<h1 style="font-size:45px;">
+😘 I Knew It
+</h1>
+
+<h2 style="margin-top:10px;">
+You Love Me ❤️
+</h2>
+
+<img src="love.gif" width="260" style="margin-top:20px;">
+
+<h3 style="margin-top:20px;">
+🌹 You Made My Day 🌹
+</h3>
+
+</div>
+
+`;
+
+setInterval(()=>{
+
+const heart=document.createElement("div");
+
+heart.className="heart";
+heart.innerHTML="❤️";
+
+heart.style.left=Math.random()*100+"vw";
+heart.style.top="100vh";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},4000);
+
+},200);
+
+};
+
+</script>
+
+</body>
+</html>
